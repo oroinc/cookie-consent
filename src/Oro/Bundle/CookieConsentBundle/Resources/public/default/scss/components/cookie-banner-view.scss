@@ -8,7 +8,8 @@
     bottom: $cookie-banner-view-bottom;
     left: $cookie-banner-view-left;
     right: $cookie-banner-view-right;
-    padding: $cookie-banner-view-inner-offset;
+    padding-block: $cookie-banner-view-padding-block;
+    padding-inline: $cookie-banner-view-padding-inline;
     z-index: $cookie-banner-view-z-index;
     transition: $cookie-banner-view-transition;
     transform: $cookie-banner-view-transform;
@@ -20,9 +21,8 @@
 
     &__inner-container {
         max-width: $cookie-banner-view-inner-container-max-width;
-        display: $cookie-banner-view-inner-container-display;
-        align-items: $cookie-banner-view-inner-container-align-items;
-        justify-content: $cookie-banner-view-inner-container-justify-content;
+        container-name: $cookie-banner-view-container-name;
+        container-type: $cookie-banner-view-container-type;
     }
 
     &__content {
@@ -36,6 +36,8 @@
 
     &__description {
         display: $cookie-banner-view-description-display;
+        grid-template-columns: $cookie-banner-view-description-grid-template-columns;
+        gap: $cookie-banner-view-description-gap;
         align-items: $cookie-banner-view-description-align-items;
     }
 
@@ -44,7 +46,9 @@
     }
 
     &__actions {
-        margin: $cookie-banner-view-actions-offset;
+        .btn {
+            width: $cookie-banner-view-button-width;
+        }
     }
 
     .close-dialog {
@@ -52,27 +56,22 @@
     }
 }
 
-@include breakpoint('mobile') {
+@container #{$cookie-banner-view-container-name} (min-width: #{$cookie-banner-view-two-columns-min-width}) {
     .cookie-banner-view {
-        --close-dialog-offset: #{$cookie-banner-view-close-mobile-offset};
-
-        padding: $cookie-banner-view-mobile-padding;
-
-        &__title {
-            padding-bottom: $cookie-banner-view-title-mobile-padding-bottom;
-        }
-
         &__description {
-            flex-direction: $cookie-banner-view-description-mobile-flex-direction;
+            grid-template-columns: $cookie-banner-view-description-two-columns-grid-template-columns;
         }
 
         &__actions {
-            width: $cookie-banner-view-actions-mobile-width;
-            margin: $cookie-banner-view-actions-mobile-margin;
-
             .btn {
-                width: $cookie-banner-view-button-mobile-width;
+                width: $cookie-banner-view-two-columns-button-width;
             }
         }
+    }
+}
+
+@include breakpoint('desktop-small') {
+    .cookie-banner-view {
+        padding-inline: $cookie-banner-view-desktop-padding-inline;
     }
 }

@@ -7,40 +7,34 @@ $cookie-banner-view-background-color: get-var-color('neutral', 'dark') !default;
 $cookie-banner-view-bottom: 0 !default;
 $cookie-banner-view-left: 0 !default;
 $cookie-banner-view-right: 0 !default;
-$cookie-banner-view-inner-offset: 16px 28px 24px !default;
+$cookie-banner-view-padding-block: 16px 24px !default;
+$cookie-banner-view-padding-inline: spacing('base') !default;
+$cookie-banner-view-desktop-padding-inline: 28px !default;
 $cookie-banner-view-z-index: z('fixed') !default;
 $cookie-banner-view-transition: transform .4s ease-in-out !default;
 $cookie-banner-view-transform: translateY(100%) !default;
 $cookie-banner-view-border-radius: 4px 4px 0 0 !default;
+$cookie-banner-view-container-name: cookie-banner-view !default;
+$cookie-banner-view-container-type: inline-size !default;
 
 $cookie-banner-view-show-transform: translateY(0) !default;
 
 $cookie-banner-view-inner-container-max-width: $site-width !default;
-$cookie-banner-view-inner-container-display: flex !default;
-$cookie-banner-view-inner-container-align-items: center !default;
-$cookie-banner-view-inner-container-justify-content: space-between !default;
 
 $cookie-banner-view-content-text-align: left !default;
 $cookie-banner-view-content-color: get-var-color('text', 'inverse') !default;
 
 $cookie-banner-view-title-padding: 11px 45px 11px 0 !default;
 
-$cookie-banner-view-description-display: flex !default;
+$cookie-banner-view-description-display: grid !default;
+$cookie-banner-view-description-grid-template-columns: minmax(0, 1fr) !default;
+$cookie-banner-view-description-gap: spacing('base') 56px !default;
 $cookie-banner-view-description-align-items: center !default;
+
+$cookie-banner-view-two-columns-min-width: 640px !default;
+$cookie-banner-view-description-two-columns-grid-template-columns: minmax(0, 1fr) auto !default;
+$cookie-banner-view-two-columns-button-width: auto !default;
 
 $cookie-banner-view-text-color: get-var-color('text', 'inverse-70') !default;
 
-$cookie-banner-view-actions-offset: 0 0 0 56px !default;
-
-// Mobile
-$cookie-banner-view-mobile-padding-x: spacing('base') !default;
-$cookie-banner-view-padding-y: spacing('lg') !default;
-$cookie-banner-view-mobile-padding: $cookie-banner-view-padding-y $cookie-banner-view-mobile-padding-x !default;
-
-$cookie-banner-view-close-mobile-offset: $cookie-banner-view-padding-y 2px spacing('base') !default;
-
-$cookie-banner-view-title-mobile-padding-bottom: 8px !default;
-$cookie-banner-view-description-mobile-flex-direction: column !default;
-$cookie-banner-view-actions-mobile-width: 100% !default;
-$cookie-banner-view-actions-mobile-margin: 16px 0 0 !default;
-$cookie-banner-view-button-mobile-width: 100% !default;
+$cookie-banner-view-button-width: 100% !default;
