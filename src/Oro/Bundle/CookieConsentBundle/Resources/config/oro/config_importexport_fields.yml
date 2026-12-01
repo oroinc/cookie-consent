@@ -1,0 +1,14 @@
+config_importexport_fields:
+    references:
+        oro_cookie_consent.localized_banner_title:
+            keys:
+                entity: Oro\Bundle\LocaleBundle\Entity\Localization
+                key: name
+        oro_cookie_consent.localized_banner_text:
+            keys:
+                entity: Oro\Bundle\LocaleBundle\Entity\Localization
+                key: name
+    excluded:
+        # The values here are CMS page ids with no natural key, so nothing makes them portable
+        fields:
+            - oro_cookie_consent.localized_landing_page_id

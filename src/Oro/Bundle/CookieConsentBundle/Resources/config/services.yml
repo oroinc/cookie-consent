@@ -62,3 +62,9 @@ services:
             - '@oro_locale.helper.localization'
             - '@router.request_context'
         tags: [ 'oro_frontend.guest_access_urls_provider' ]
+
+    oro_cookie_consent.event_listener.localized_banner_import_prevalidate:
+        class: 'Oro\Bundle\LocaleBundle\EventListener\LocalizedPropertyImportPreValidateListener'
+        tags:
+            - { name: kernel.event_listener, event: oro_config.importexport.settings_import_prevalidate.oro_cookie_consent.localized_banner_title, method: onPreValidate }
+            - { name: kernel.event_listener, event: oro_config.importexport.settings_import_prevalidate.oro_cookie_consent.localized_banner_text, method: onPreValidate }
